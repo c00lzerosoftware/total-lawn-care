@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --forest-950: #052e16;
+  --forest-900: #0f4d2a;
+  --forest-700: #15803d;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --stone-50: #fafaf9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--forest-950);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--forest-700);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amber-600);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children */
+.stagger-children > *:nth-child(1) { transition-delay: 0ms; }
+.stagger-children > *:nth-child(2) { transition-delay: 80ms; }
+.stagger-children > *:nth-child(3) { transition-delay: 160ms; }
+.stagger-children > *:nth-child(4) { transition-delay: 240ms; }
+.stagger-children > *:nth-child(5) { transition-delay: 320ms; }
+
+/* Amber underline accent */
+.accent-underline {
+  position: relative;
+  display: inline-block;
+}
+.accent-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--amber-500);
+  border-radius: 2px;
+}
+
+/* Subtle hero ambience */
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(22px);
+  opacity: 0.55;
+  animation: heroFloat 12s ease-in-out infinite;
+}
+.hero-orb.one {
+  width: 22rem;
+  height: 22rem;
+  left: -4rem;
+  top: -3rem;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.32), transparent 65%);
+}
+.hero-orb.two {
+  width: 18rem;
+  height: 18rem;
+  right: -2rem;
+  top: 12%;
+  background: radial-gradient(circle, rgba(21, 128, 61, 0.28), transparent 66%);
+  animation-delay: -4s;
+}
+.hero-orb.three {
+  width: 14rem;
+  height: 14rem;
+  left: 50%;
+  bottom: -3rem;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.10), transparent 70%);
+  animation-delay: -8s;
+}
+.hero-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), transparent 32%, rgba(255,255,255,0.02) 55%, transparent 80%);
+  mix-blend-mode: screen;
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -14px, 0) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal,
+  .hero-orb {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
